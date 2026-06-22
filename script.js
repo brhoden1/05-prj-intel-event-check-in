@@ -2,10 +2,12 @@
 const form = document.getElementById("checkInForm");
 const nameInput = document.getElementById("attendeeName");
 const teamSelect = document.getElementById("teamSelect");
+const greeting = document.getElementById("greeting");
 
 // Track attendance
 let count = 0;
-const maxCount =50;
+const maxCount = 50;
+let greetingTimeout;
 
 // Handle form submission
 form.addEventListener("submit", function (event) {
@@ -14,12 +16,12 @@ form.addEventListener("submit", function (event) {
   // Get form values
   const name = nameInput.value;
   const team = teamSelect.value;
-  const teamName = teamSelect.selectedOptions[0].text
+  const teamName = teamSelect.selectedOptions[0].text;
 
   console.log(name, teamName);
 
   // Increment count
-  count++
+  count++;
   console.log("Total check-ins: ", count);
 
   // Update progress bar
@@ -31,10 +33,18 @@ form.addEventListener("submit", function (event) {
   teamCounter.textContent = parseInt(teamCounter.textContent) + 1;
 
   // Show welcome message
-  const message = `🎉Welcome, ${name} from ${teamName}`;
+  const message = `🎉Welcome, ${name} from ${teamName}!`;
+
+  greeting.textContent = message;
+  greeting.classList.add("success-message");
+  greeting.style.display = "block";
+
+  clearTimeout(greetingTimeout);
+  greetingTimeout = setTimeout(function () {
+    greeting.style.display = "none";
+  }, 5000);
+
   console.log(message);
 
   form.reset();
-
-  // Update 
-})
+});
