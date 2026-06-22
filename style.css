@@ -349,6 +349,24 @@ select {
   color: #475569;
 }
 
+.team-list {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  text-align: center;
+  width: 100%;
+  max-width: 100%;
+}
+
+.team-list li {
+  padding: 8px 10px;
+  border-radius: 10px;
+  color: #334155;
+  font-size: 12px;
+  line-height: 1;
+  word-break: break-word;
+}
+
 /* Mobile responsive */
 @media (max-width: 768px) {
   .hero {
